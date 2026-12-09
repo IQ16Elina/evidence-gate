@@ -1,0 +1,26 @@
+[
+ {
+  "pattern": "252\\s*/\\s*252",
+  "label": "withdrawn aggregate claim"
+ },
+ {
+  "pattern": "\\b160[\\s-]*(?:puzzle|bitcoin)",
+  "label": "wrong set size (256)"
+ },
+ {
+  "pattern": "234\\s*BTC",
+  "label": "cumulative-received misreported as balance"
+ },
+ {
+  "pattern": "3\\.09\\s*x",
+  "label": "retracted speedup"
+ },
+ {
+  "pattern": "1\\.5\\s*x\\s*(better|faster)",
+  "label": "retracted comparison"
+ },
+ {
+  "pattern": "100\\s*%\\s*predictable",
+  "label": "mislabeled search cost"
+ }
+]

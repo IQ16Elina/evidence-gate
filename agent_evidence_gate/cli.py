@@ -1,4 +1,4 @@
-"""CLI: evidence-gate check|claim|scan."""
+"""CLI: evgate check|claim|scan."""
 from __future__ import annotations
 import json, sys
 from . import __version__
@@ -8,16 +8,16 @@ from .relevance import check_dir
 from . import ledger as L
 from .falseclaims import scan as scan_claims
 
-USAGE = """evidence-gate - mechanical evidence checks for agent output
+USAGE = """evgate - mechanical evidence checks for agent output
 
   evidence-gate check anchor <file>              # L1: GOAL-ANCHOR line present
   evidence-gate check state <file>               # L1: sections + DONE paths exist
   evidence-gate check dir <dir> [--ledger L]     # L1+L2 (+L3 if ledger given)
-  evidence-gate claim add "text" ARTIFACT [--cmd C] [--out F] [--mutable] [--ledger L]
+  evgate claim add "text" ARTIFACT [--cmd C] [--out F] [--mutable] [--ledger L]
   evidence-gate claim verify [--ledger L]
   evidence-gate claim supersede ID [--reason R] [--ledger L]
-  evidence-gate scan <path...> --patterns P.json [--json]
-  evidence-gate --version
+  evgate scan <path...> --patterns P.json [--json]
+  evgate --version
 
 Exit codes: 0 = pass, 1 = problems found, 2 = usage error.
 """
@@ -50,7 +50,7 @@ def main(argv=None):
         print(USAGE)
         return 0 if argv else 2
     if argv[0] == "--version":
-        print("evidence-gate " + __version__)
+        print("evgate " + __version__)
         return 0
 
     mode = argv[0]

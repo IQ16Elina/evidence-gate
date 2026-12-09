@@ -1,9 +1,9 @@
-# evidence-gate
+# agent-evidence-gate (`evgate`)
 
 Mechanical evidence checks for AI agent output. Three levels, one command, no model calls.
 
 ```
-pip install evidence-gate
+pip install agent-evidence-gate
 ```
 
 ## Why
@@ -22,20 +22,20 @@ claims are never tied to an artifact, and some are simply false. evidence-gate m
 
 ```bash
 # L1: a reply must carry an anchor line
-evidence-gate check anchor reply.md
+evgate check anchor reply.md
 
 # L1: a state file must have GOAL/ACTIVE/DONE/SUPERSEDED and DONE lines must cite real files
-evidence-gate check state PROJECT_STATE.md
+evgate check state PROJECT_STATE.md
 
 # L2: a set of replies must cite artifacts created during the run, not the same file 30 times
-evidence-gate check dir replies/
+evgate check dir replies/
 
 # L3: record evidence at claim time, then verify nothing changed
-evidence-gate claim add "db has 8.5M entries" data/db.bin --cmd "engine -info"
-evidence-gate claim verify
+evgate claim add "db has 8.5M entries" data/db.bin --cmd "engine -info"
+evgate claim verify
 
 # scan a corpus for statements you already disproved
-evidence-gate scan docs/ --patterns examples/patterns.example.json
+evgate scan docs/ --patterns examples/patterns.example.json
 ```
 
 Exit codes: `0` pass, `1` problems found, `2` usage error - so it drops straight into CI.
@@ -57,6 +57,19 @@ Exit codes: `0` pass, `1` problems found, `2` usage error - so it drops straight
 - No model calls, no network, no dependencies. Everything is local regex, hashing and mtime arithmetic.
 - The claim ledger is append-only JSONL; superseding never deletes history.
 - Patterns for `scan` are user-supplied, so the tool stays generic.
+
+## Prior art (honest)
+
+Two adjacent projects already exist and are worth reading before using this one:
+
+- [`evidence-gate`](https://pypi.org/project/evidence-gate/) by Nick Cunningham - catches green CI verdicts
+  whose audit trail is missing, late or unclear.
+- [`claimgate`](https://pypi.org/project/claimgate/) by Kamal934 - a regression-testing harness for AI agents.
+
+This package is independent and focuses on three mechanical things those do not advertise together:
+**relevance** (is the cited artifact from this round, or a ritual repeat?), a **tamper-evident claim ledger**
+(sha256 at claim time, supersede without delete), and a **false-claim regression scan** driven by the
+project's own correction list.
 
 ## Scope
 

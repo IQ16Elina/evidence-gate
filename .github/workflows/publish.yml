@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/p/evidence-gate
+      url: https://pypi.org/p/agent-evidence-gate
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

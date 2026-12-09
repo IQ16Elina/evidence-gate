@@ -1,9 +1,9 @@
 import json, os, tempfile, unittest
 from pathlib import Path
 
-from evidence_gate.presence import check_anchor, check_state
-from evidence_gate.relevance import check_dir
-from evidence_gate import ledger as L
+from agent_evidence_gate.presence import check_anchor, check_state
+from agent_evidence_gate.relevance import check_dir
+from agent_evidence_gate import ledger as L
 
 
 class AnchorTests(unittest.TestCase):
